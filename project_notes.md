@@ -285,6 +285,12 @@ for col in df.columns:
         * Continue lit review
         * Decide if I should use business-formations-per-capita instead
         * Decide lagged/leading variable choices for gini baseline FE model 
-            * (how to make the data work giving missing early gini data)
+            * (how to make the data work given missing early gini data)
         * Consider what data might serve as a valid IV for business formations (look at new data download closer)
 
+
+* **
+    * Project progress
+        * 
+    * Next Steps
+        * 

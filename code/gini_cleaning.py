@@ -1,6 +1,9 @@
 """
 This file combines yearly gini index files into a panel, cleans and standardizes this panel,
-and adds in the geographic crosswalk
+and adds in the geographic crosswalk.
+
+NOTE: I did not realize that the 'geography' variable contains combined fips codes,
+and therefore used the actual strings to standardize the data before merging with 
 """
 
 import pandas as pd
@@ -43,18 +46,22 @@ panel = panel.sort_values(by=['year','Geographic Area Name'])
 # Obtaining separated county and state names
 panel[['COUNTY_NAME', 'STATE_NAME']] = panel['Geographic Area Name'].str.split(', ', expand=True)
 
-# Removing excluded states from dataset
+# Removing excluded states from dataset (NOTE)
 excluded_geo_units = ['Puerto Rico', 'Connecticut', 'Alaska']
 panel = panel[~panel['STATE_NAME'].isin(excluded_geo_units)]
 
 # Geographic Standardization for geographic crosswalk merge
-#  ['Bedford city', 'Do?a Ana County', 'La Salle Parish', 'Shannon County']
 
 # Dropping Bedford city
     # NOTE: need to recalculate gini for combined Bedford city/county to fit geographic standardization
-    # dropping bedford city here in first stage of analysis
-    # Dropping bedford county across all datasets in final panel construction stage for easy reversal
+    # dropping bedford city in this stage
+    # setting bedford county to missing for now
+
 panel = panel[~((panel['COUNTY_NAME'] == 'Bedford city') & (panel['STATE_NAME'] == 'Virginia'))]
+panel.loc[
+    ((panel['COUNTY_NAME'] == 'Bedford County') & (panel['STATE_NAME'] == 'Virginia')), 
+    ['Estimate!!Gini Index', 'Margin of Error!!Gini Index']] = pd.NA
+
 
 # Correcting Doña Ana County string error from 2010 ACS file
 panel.loc[
@@ -62,11 +69,13 @@ panel.loc[
     (panel['STATE_NAME'] == 'New Mexico'), 'COUNTY_NAME'
 ] = 'Doña Ana County'
 
+
 # Correcting LaSalle Parish, LA string error from 2010 and 2011 gini files
 panel.loc[
     (panel['COUNTY_NAME'] == 'La Salle Parish') &
     (panel['STATE_NAME'] == 'Louisiana'), 'COUNTY_NAME'
 ] = 'LaSalle Parish'
+
 
 # Standardizing Shannon County/Oglala Lakota County name to Oglala Lakota County
 panel.loc[
@@ -91,8 +100,9 @@ gini = pd.merge(panel,
 )
 
 # Validating merge
-assert gini.loc[gini['_merge'] == 'left_only'].empty # no unmatched counties
-assert gini[gini.duplicated(keep=False, subset=['year', 'full_fips'])].empty # no county-year duplicates
+assert gini.loc[gini['_merge'] == 'left_only'].empty
+assert gini[gini.duplicated(keep=False, subset=['year', 'full_fips'])].empty 
+
 
 ################# FINAL CLEANUP  #####################
 # Dropping unnecessary variables
@@ -101,8 +111,13 @@ gini = gini.drop(columns=['Geography', 'Geographic Area Name',
                            'county_fips', 'county_name_match'])
 
 # Renaming variables
-gini = gini.rename(columns={'Estimate!!Gini Index':'gini', 'Margin of Error!!Gini Index':'gini_margin_of_error'})
+gini = gini.rename(columns={'Estimate!!Gini Index':'gini', 
+                            'Margin of Error!!Gini Index':'gini_margin_of_error'})
 
 
 ################# SAVING DATA #####################
 gini.to_csv('data_intermediate/gini_panel.csv', index=False)
+
+gini = gini[gini['year']<=2021]
+print(gini.info())
+print(gini[gini['gini'].isna()])

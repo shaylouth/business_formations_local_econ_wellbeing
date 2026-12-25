@@ -1,4 +1,4 @@
-# README : Business Formation and Local Economic Wellbeing
+# Business Formation and Local Economic Wellbeing
 
 ## Project Summary
 Motivated by recent literature on the spatial dynamics of entrepreneurship and economic development, as well as the widespread adoption of entrepreneurship and small business development programs as a means of community economic development, this project seeks to explore the impacts of new business formations on economic conditions across U.S. counties. 
@@ -33,6 +33,7 @@ business_formations_local_econ_wellbeing/
 ├── data_clean/          # Cleaned datasets
 ├── notebooks/           # Exploration and debugging
 ├── figures/             # Generated figures
+├── README.md            # README file
 ├── environment.yml      # Python dependencies
 └── run_all.sh           # Executes project pipeline in order
 ```
@@ -90,4 +91,3 @@ A simple shell script (run_all.sh) is included to run the current data cleaning 
 4. Download required raw data, place in data_raw/ folder, and label accordingly as listed above 
 5. Run the run_all.sh file with:
  ./run_all.sh
-

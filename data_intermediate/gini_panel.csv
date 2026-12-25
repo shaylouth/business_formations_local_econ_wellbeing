@@ -163,7 +163,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.434,0.021,2010,Beckham County,Oklahoma,OK,40009
 0.408,0.013,2010,Bedford County,Pennsylvania,PA,42009
 0.457,0.022,2010,Bedford County,Tennessee,TN,47003
-0.425,0.015,2010,Bedford County,Virginia,VA,51019
+,,2010,Bedford County,Virginia,VA,51019
 0.476,0.028,2010,Bee County,Texas,TX,48025
 0.415,0.012,2010,Belknap County,New Hampshire,NH,33001
 0.49,0.038,2010,Bell County,Kentucky,KY,21013
@@ -3268,7 +3268,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4323,0.0212,2011,Beckham County,Oklahoma,OK,40009
 0.4089,0.0108,2011,Bedford County,Pennsylvania,PA,42009
 0.4393,0.0207,2011,Bedford County,Tennessee,TN,47003
-0.4149,0.0147,2011,Bedford County,Virginia,VA,51019
+,,2011,Bedford County,Virginia,VA,51019
 0.462,0.0276,2011,Bee County,Texas,TX,48025
 0.4146,0.0143,2011,Belknap County,New Hampshire,NH,33001
 0.4954,0.0364,2011,Bell County,Kentucky,KY,21013
@@ -6373,7 +6373,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4501,0.0403,2012,Beckham County,Oklahoma,OK,40009
 0.4106,0.0096,2012,Bedford County,Pennsylvania,PA,42009
 0.4429,0.0209,2012,Bedford County,Tennessee,TN,47003
-0.4149,0.0156,2012,Bedford County,Virginia,VA,51019
+,,2012,Bedford County,Virginia,VA,51019
 0.4758,0.0287,2012,Bee County,Texas,TX,48025
 0.4284,0.0139,2012,Belknap County,New Hampshire,NH,33001
 0.4967,0.0394,2012,Bell County,Kentucky,KY,21013
@@ -9478,7 +9478,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4648,0.0435,2013,Beckham County,Oklahoma,OK,40009
 0.4068,0.0079,2013,Bedford County,Pennsylvania,PA,42009
 0.436,0.0194,2013,Bedford County,Tennessee,TN,47003
-0.4105,0.0125,2013,Bedford County,Virginia,VA,51019
+,,2013,Bedford County,Virginia,VA,51019
 0.4784,0.0272,2013,Bee County,Texas,TX,48025
 0.4286,0.0132,2013,Belknap County,New Hampshire,NH,33001
 0.485,0.0363,2013,Bell County,Kentucky,KY,21013
@@ -12583,7 +12583,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4878,0.045,2014,Beckham County,Oklahoma,OK,40009
 0.4164,0.01,2014,Bedford County,Pennsylvania,PA,42009
 0.4443,0.0274,2014,Bedford County,Tennessee,TN,47003
-0.4223,0.0135,2014,Bedford County,Virginia,VA,51019
+,,2014,Bedford County,Virginia,VA,51019
 0.473,0.0318,2014,Bee County,Texas,TX,48025
 0.4257,0.0148,2014,Belknap County,New Hampshire,NH,33001
 0.4729,0.0171,2014,Bell County,Kentucky,KY,21013
@@ -15688,7 +15688,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4901,0.0513,2015,Beckham County,Oklahoma,OK,40009
 0.414,0.0097,2015,Bedford County,Pennsylvania,PA,42009
 0.4331,0.0268,2015,Bedford County,Tennessee,TN,47003
-0.4233,0.015,2015,Bedford County,Virginia,VA,51019
+,,2015,Bedford County,Virginia,VA,51019
 0.475,0.0271,2015,Bee County,Texas,TX,48025
 0.4312,0.0129,2015,Belknap County,New Hampshire,NH,33001
 0.4796,0.0148,2015,Bell County,Kentucky,KY,21013
@@ -18793,7 +18793,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4904,0.0435,2016,Beckham County,Oklahoma,OK,40009
 0.4157,0.0104,2016,Bedford County,Pennsylvania,PA,42009
 0.4496,0.0275,2016,Bedford County,Tennessee,TN,47003
-0.4314,0.0128,2016,Bedford County,Virginia,VA,51019
+,,2016,Bedford County,Virginia,VA,51019
 0.4744,0.0199,2016,Bee County,Texas,TX,48025
 0.4388,0.0133,2016,Belknap County,New Hampshire,NH,33001
 0.4854,0.015,2016,Bell County,Kentucky,KY,21013
@@ -21898,7 +21898,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4517,0.0302,2017,Beckham County,Oklahoma,OK,40009
 0.4125,0.0134,2017,Bedford County,Pennsylvania,PA,42009
 0.4527,0.0282,2017,Bedford County,Tennessee,TN,47003
-0.4282,0.0159,2017,Bedford County,Virginia,VA,51019
+,,2017,Bedford County,Virginia,VA,51019
 0.4692,0.0296,2017,Bee County,Texas,TX,48025
 0.4281,0.0152,2017,Belknap County,New Hampshire,NH,33001
 0.5006,0.0321,2017,Bell County,Kentucky,KY,21013
@@ -25003,7 +25003,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4498,0.0326,2018,Beckham County,Oklahoma,OK,40009
 0.4192,0.0122,2018,Bedford County,Pennsylvania,PA,42009
 0.4534,0.0276,2018,Bedford County,Tennessee,TN,47003
-0.4322,0.0143,2018,Bedford County,Virginia,VA,51019
+,,2018,Bedford County,Virginia,VA,51019
 0.498,0.0316,2018,Bee County,Texas,TX,48025
 0.4292,0.0131,2018,Belknap County,New Hampshire,NH,33001
 0.4975,0.0315,2018,Bell County,Kentucky,KY,21013
@@ -28108,7 +28108,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4523,0.0351,2019,Beckham County,Oklahoma,OK,40009
 0.4138,0.0102,2019,Bedford County,Pennsylvania,PA,42009
 0.4434,0.0266,2019,Bedford County,Tennessee,TN,47003
-0.4408,0.016,2019,Bedford County,Virginia,VA,51019
+,,2019,Bedford County,Virginia,VA,51019
 0.4868,0.032,2019,Bee County,Texas,TX,48025
 0.4395,0.0151,2019,Belknap County,New Hampshire,NH,33001
 0.4862,0.035,2019,Bell County,Kentucky,KY,21013
@@ -31213,7 +31213,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4476,0.0305,2020,Beckham County,Oklahoma,OK,40009
 0.4157,0.0125,2020,Bedford County,Pennsylvania,PA,42009
 0.4445,0.0255,2020,Bedford County,Tennessee,TN,47003
-0.4211,0.016,2020,Bedford County,Virginia,VA,51019
+,,2020,Bedford County,Virginia,VA,51019
 0.4743,0.0285,2020,Bee County,Texas,TX,48025
 0.44,0.0183,2020,Belknap County,New Hampshire,NH,33001
 0.4764,0.0332,2020,Bell County,Kentucky,KY,21013
@@ -34318,7 +34318,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.451,0.0332,2021,Beckham County,Oklahoma,OK,40009
 0.4155,0.0136,2021,Bedford County,Pennsylvania,PA,42009
 0.4249,0.0271,2021,Bedford County,Tennessee,TN,47003
-0.4245,0.0157,2021,Bedford County,Virginia,VA,51019
+,,2021,Bedford County,Virginia,VA,51019
 0.4747,0.0314,2021,Bee County,Texas,TX,48025
 0.4309,0.0183,2021,Belknap County,New Hampshire,NH,33001
 0.4736,0.0311,2021,Bell County,Kentucky,KY,21013
@@ -37423,7 +37423,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4591,0.031,2022,Beckham County,Oklahoma,OK,40009
 0.4271,0.0123,2022,Bedford County,Pennsylvania,PA,42009
 0.415,0.0237,2022,Bedford County,Tennessee,TN,47003
-0.441,0.0181,2022,Bedford County,Virginia,VA,51019
+,,2022,Bedford County,Virginia,VA,51019
 0.4937,0.0307,2022,Bee County,Texas,TX,48025
 0.4426,0.0157,2022,Belknap County,New Hampshire,NH,33001
 0.4755,0.0253,2022,Bell County,Kentucky,KY,21013
@@ -40528,7 +40528,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4828,0.0357,2023,Beckham County,Oklahoma,OK,40009
 0.4275,0.0112,2023,Bedford County,Pennsylvania,PA,42009
 0.4224,0.0253,2023,Bedford County,Tennessee,TN,47003
-0.4395,0.0203,2023,Bedford County,Virginia,VA,51019
+,,2023,Bedford County,Virginia,VA,51019
 0.4501,0.0263,2023,Bee County,Texas,TX,48025
 0.4492,0.0172,2023,Belknap County,New Hampshire,NH,33001
 0.4938,0.0284,2023,Bell County,Kentucky,KY,21013
@@ -43633,7 +43633,7 @@ gini,gini_margin_of_error,year,COUNTY_NAME,STATE_NAME,STATE,full_fips
 0.4555,0.0357,2024,Beckham County,Oklahoma,OK,40009
 0.4308,0.0126,2024,Bedford County,Pennsylvania,PA,42009
 0.424,0.0229,2024,Bedford County,Tennessee,TN,47003
-0.4332,0.0172,2024,Bedford County,Virginia,VA,51019
+,,2024,Bedford County,Virginia,VA,51019
 0.4841,0.0331,2024,Bee County,Texas,TX,48025
 0.449,0.02,2024,Belknap County,New Hampshire,NH,33001
 0.5103,0.0281,2024,Bell County,Kentucky,KY,21013

@@ -111,17 +111,10 @@ assert final.groupby(['year', 'state_fips']).size().eq(1).all()
 ##########################################
 # BASIC DATA VALIDATION / FINAL CLEANUP
 
-# Comparing pre-aggregation/annualization data with post-aggregation data
-print(df.describe(include='all'))
-print('###########################################')
-print(ann.describe(include='all'))
-print('###########################################')
-
 # Dropping geographic units excluded at this stage
 excluded_geo_units = ['CT', 'PR', 'AK']
 df_long_complete = final[~final['STATE'].isin(excluded_geo_units)]
 
 ##########################################
 # SAVING DATASETS
-df.to_csv('data_intermediate/state_formations_Q8_monthly.csv', index=False)
 final.to_csv('data_clean/annualized_state_formations.csv', index = False)

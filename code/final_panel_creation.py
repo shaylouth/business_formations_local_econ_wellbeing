@@ -19,6 +19,10 @@ laus = pd.read_csv('data_clean/unemployment_WIP.csv',
 gini = pd.read_csv('data_intermediate/gini_panel.csv',
                    dtype={'full_fips': str})
 
+bds = pd.read_csv('data_clean/bds_clean.csv',
+                  dtype={'full_fips': str})
+
+poverty = pd.read_csv('')
 # #################################################################
 # VALIDATING MERGE KEYS
 
@@ -49,8 +53,16 @@ panel = pd.merge(panel.drop(columns='STATE_NAME'),
                  gini.drop(columns=['STATE_NAME', 'COUNTY_NAME', 'STATE']),
                  on=['full_fips', 'year'],
                  how='left',
-                 indicator=True,
+                 indicator='indicator',
                  validate='one_to_one')
+
+panel = pd.merge(panel,
+                 bds,
+                 on=['full_fips', 'year'],
+                 how='outer',
+                 indicator=True,
+                 validate='one_to_one'
+                 )
 
 # #################################################################
 # VALIDATING FINAL MERGED PANEL
@@ -68,6 +80,6 @@ panel = panel.loc[panel['full_fips'] != '51019']
 panel = panel[['full_fips', 'year', 'COUNTY_NAME', 'STATE',
                'state_formations', 'state_apps', 'county_apps', 'county_forms_est',
                'unemployment_rate', 'months_observed_unemployment', 'katrina_incomplete',
-               'gini', 'gini_margin_of_error']]
+               'gini', 'gini_margin_of_error', 'firms', 'estabs', '_merge']]
 
 panel.to_csv('data_clean/panel.csv', index=False)
