@@ -10,59 +10,79 @@ and ready to be incorporated.
 import pandas as pd
 
 # Files
-estimation = pd.read_csv('data_clean/county_formations_estimation.csv',
-                         dtype={'full_fips': str})
-
-laus = pd.read_csv('data_clean/unemployment_WIP.csv',
-                   dtype={'full_fips': str})
-
-gini = pd.read_csv('data_intermediate/gini_panel.csv',
-                   dtype={'full_fips': str})
-
-bds = pd.read_csv('data_clean/bds_clean.csv',
+bds = pd.read_csv('data_clean/bds.csv',
                   dtype={'full_fips': str})
 
-poverty = pd.read_csv('')
+pop = pd.read_csv('data_clean/population.csv',
+                  dtype = {'full_fips': str})
+
+laus = pd.read_csv('data_clean/unemployment.csv',
+                   dtype={'full_fips': str})
+
+gini = pd.read_csv('data_clean/gini_panel.csv',
+                   dtype={'full_fips': str})
+
+poverty = pd.read_csv('data_clean/poverty.csv',
+                      dtype={'full_fips': str})
+
+
 # #################################################################
 # VALIDATING MERGE KEYS
 
-assert not laus.duplicated(
-    subset=['full_fips', 'year']
-).any()
+datasets = [bds, pop, laus, gini, poverty]
 
-assert not estimation.duplicated(
+for data in datasets:
+    assert not data.duplicated(
     subset=['full_fips', 'year']
-).any()
+    ).any()
 
-assert not gini.duplicated(
-    subset=['full_fips', 'year']
-).any()
 
 # #################################################################
 # MERGING DATASETS
 
-panel = pd.merge(estimation,
-                 laus.drop(columns=['state', 'county']),
+panel = pd.merge(bds,
+                 pop,
                  on=['full_fips', 'year'],
-                 how='left',
-                 indicator=False,
+                 how='outer',
+                 indicator=True,
+                 validate='one_to_one'
+)
+assert panel.loc[panel['_merge'] != 'both'].empty
+panel = panel.drop(columns={'_merge'})
+
+
+panel = pd.merge(panel,
+                 poverty,
+                 on=['full_fips', 'year'],
+                 how='outer',
                  validate='one_to_one'
 )
 
-panel = pd.merge(panel.drop(columns='STATE_NAME'),
-                 gini.drop(columns=['STATE_NAME', 'COUNTY_NAME', 'STATE']),
+# NOTE: Broomfield County did not legally exist until 2001, 
+# unmatched in 2000 poverty dataset (not retroactively estimated)
+
+
+panel = pd.merge(panel,
+                 laus,
+                 on=['full_fips', 'year'],
+                 how='outer',
+                 validate='one_to_one'
+)
+# Only unmatched observations are from Kalawao County (not measured in LAUS)
+
+
+panel = pd.merge(panel,
+                 gini,
                  on=['full_fips', 'year'],
                  how='left',
                  indicator='indicator',
                  validate='one_to_one')
 
-panel = pd.merge(panel,
-                 bds,
-                 on=['full_fips', 'year'],
-                 how='outer',
-                 indicator=True,
-                 validate='one_to_one'
-                 )
+# Only unmatched observations are from before the gini dataset starts in 2010
+missing_gini_years = panel.loc[panel['indicator'] == 'left_only', 'year']
+assert (missing_gini_years < 2010).all()
+panel = panel.drop(columns={'indicator'})
+
 
 # #################################################################
 # VALIDATING FINAL MERGED PANEL
@@ -70,16 +90,7 @@ panel = pd.merge(panel,
 assert not panel.duplicated(
     subset=['full_fips', 'year']).any()
 
-# #################################################################
-# FINAL CLEANUP & SAVING DATASET
-
-# Dropping Bedford County (see project notes, 10/29/26)
-panel = panel.loc[panel['full_fips'] != '51019']
-
-# Reordering variables
-panel = panel[['full_fips', 'year', 'COUNTY_NAME', 'STATE',
-               'state_formations', 'state_apps', 'county_apps', 'county_forms_est',
-               'unemployment_rate', 'months_observed_unemployment', 'katrina_incomplete',
-               'gini', 'gini_margin_of_error', 'firms', 'estabs', '_merge']]
+# # #################################################################
+# # FINAL CLEANUP & SAVING DATASET
 
 panel.to_csv('data_clean/panel.csv', index=False)

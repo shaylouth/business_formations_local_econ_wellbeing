@@ -29,8 +29,8 @@ drop_states = ['02', '09', '72']
 bds = bds[~bds['st'].isin(drop_states)]
 
 # Restricting years (current project 2005-2021)
-bds = bds[bds['year'] >= 2005]
-bds = bds[bds['year'] <= 2021]
+bds = bds[bds['year'] >= 2000]
+bds = bds[bds['year'] <= 2023]
 
 # Dropping unnecessary variables
 bds = bds[['year', 'full_fips', 'st', 'cty', 'firms', 'estabs']]
@@ -47,53 +47,9 @@ for var in variables:
 
 
 ######################################################
-# GEOGRAPHIC STANDARDIZATION
-
-# Merging in geographic crosswalk file
-geo = pd.read_csv('data_intermediate/county_geo_id.csv', 
-    dtype={'state_fips':str, 'county_fips':str, 'full_fips':str})
-
-panel = pd.merge(
-    bds,
-    geo,
-    on=['full_fips'],
-    how='left',
-    indicator=True
-)
-
-# Combining Kalawao County with Maui County to match other datasets
-maui = panel.loc[(panel['full_fips'] == '15005') | (panel['full_fips'] == '15009')]
-maui = maui.sort_values(by=['year', 'cty'])
-assert len(maui) == 34
-
-maui = maui.groupby(['year'], as_index=False).agg(
-    firms_combined = ('firms', lambda values: values.sum(skipna=False)),
-    estabs_combined = ('estabs', lambda values: values.sum(skipna=False)), 
-    maui_firms = ('firms', 'last'), 
-    maui_estabs = ('estabs', 'last'), 
-    full_fips = ('full_fips', 'last')
-).reset_index()
-
-# NOTE: Keeping main firms, estabs counts as missing for aggregated Maui where Kalawao is suppressed
-# but retaining Maui original counts separately for sensitivity testing
-
-panel = pd.merge(panel, 
-                 maui,
-                 on = ['year', 'full_fips'],
-                 how='left'
-)
-
-panel.loc[panel['full_fips'] == '15009', 'firms'] = panel['firms_combined']
-panel.loc[panel['full_fips'] == '15009', 'estabs'] = panel['estabs_combined']
-panel = panel.drop(columns=['firms_combined', 'estabs_combined'])
-
-panel = panel[panel['full_fips'] != '15005']
-
-
-######################################################
 # FINAL CLEANUP
 
 # Dropping unnecessary variables
-panel = panel[['year', 'full_fips', 'firms', 'estabs', 'maui_firms', 'maui_estabs']]
+bds = bds[['year', 'full_fips', 'firms', 'estabs']]
 
-panel.to_csv('data_clean/bds_clean.csv')
+bds.to_csv('data_clean/bds.csv', index=False)

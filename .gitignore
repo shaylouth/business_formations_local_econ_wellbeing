@@ -8,6 +8,7 @@ lit_review_papers/
 # Ignore personal project notes
 scratch_notebooks/
 exploration_practice.py
+relocate/
 
 # Temporary CSV exports from notebooks
 /notebooks/**/*.csv

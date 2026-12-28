@@ -15,8 +15,8 @@ data = pd.read_csv('data_raw/poverty_rate.csv',
 data = data.sort_values(by=['GEOID', 'YEAR'])
 
 # Restricting data to current analysis period
-data = data[data['YEAR'] >= 2005]
-data = data[data['YEAR']<=2021]
+data = data[data['YEAR'] >= 2000]
+data = data[data['YEAR']<=2023]
 
 # Restricting states (current project stage drops PR, AK, CT)
 drop_states = ['02', '09', '72']
@@ -42,7 +42,7 @@ panel = pd.merge(data,
          fips,
          on = 'full_fips',
          how = 'left')
-panel = panel.drop(columns={'STATE_NAME', 'geo_idx', 'county_name_match', 'state',
+panel = panel.drop(columns={'county_name_match', 'state',
        'county', 'NAME', 'Unnamed: 0'})
 
 # ///////////////////////////////////////////////////////////
@@ -52,7 +52,7 @@ county = panel[panel['full_fips'] == '51019']
 city = panel[panel['full_fips'] == '51515']
 
 combined = pd.merge(county,
-                    city.drop(columns=['full_fips', 'STATE', 'state_fips', 'county_fips', 'COUNTY_NAME']),
+                    city.drop(columns=['full_fips', 'STATE', 'state_fips', 'county_fips', 'COUNTY_NAME', 'STATE_NAME']),
                     on='year',
                     how='outer',
                     indicator='indicator',
@@ -61,8 +61,7 @@ combined = pd.merge(county,
 # Calculating combined area poverty rate directly
 combined['poverty_rate_combined'
          ] = (
-             (combined['poverty_count_county'] * combined['population_county']
-              ) + ( combined['poverty_count_city'] * combined['population_city'])
+             (combined['poverty_count_county'] + combined['poverty_count_city'])
               ) / (combined['population_city'] + combined['population_county'])
 
 # Filling in Census estimates for years after city-county combination
@@ -74,7 +73,7 @@ combined = combined.drop(columns={'poverty_rate_city', 'STATE', 'state_fips',
        'poverty_count_county', 'population_county', 'indicator', 'poverty_rate_county'})
 
 panel = pd.merge(panel,
-                 combined,
+                 combined.drop(columns={'STATE_NAME'}),
                  on=['year', 'full_fips'],
                  how='left')
 
@@ -86,17 +85,11 @@ panel = panel[~(panel['full_fips'] == '51515')]
 # Renaming Shannon County to Oglala Lakota County
 panel.loc[panel['full_fips'] == '46113', 'full_fips'] = '46102'
 
-# //////////////////////////////////////////////////////////////////
-# Dropping empty Kalawao county rows
-panel = panel[~(panel['full_fips']=='15005')]
-
-# NOTE: Using Maui county poverty rate as proxy for combined Maui-Kalawao area due to lack of
-# available Kalawao data and due to Kalawao's small impact on combined rate due to small population share.
-
 
 # #######################################################################
-# SAVING RESULTS FOR MERGE
-panel = panel.drop(columns={'poverty_count', 'population', 'COUNTY_NAME'})
+# SAVING RESULTS
+panel = panel.drop(columns={'poverty_count', 'population', 'COUNTY_NAME',
+                             'STATE_NAME', 'STATE', 'state_fips', 'county_fips'})
 
-print(panel.info())
-# print(panel[panel['poverty_rate'].isna()])
+
+panel.to_csv('data_clean/poverty.csv', index=False)

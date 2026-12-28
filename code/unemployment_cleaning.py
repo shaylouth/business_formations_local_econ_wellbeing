@@ -1,5 +1,6 @@
 """
-This file will read in and clean the unemployment data from the Bureau of Labor Statistics' Local Area Unemployment Statistics.
+This file cleans the unemployment data from the Bureau of Labor Statistics' 
+Local Area Unemployment Statistics (LAUS) county-level time series.
 """
 
 # ##################################################################################################
@@ -24,6 +25,7 @@ series = pd.read_csv(
     sep="\t"
 )
 
+
 # ##################################################################################################
 # SERIES METADATA PREPARATION AND MERGING
 
@@ -40,6 +42,7 @@ laus = laus[laus['measure_code'] == 3]
 # Restricting to county/county-equivalents (counties and equivalents = F)
 laus = laus[laus['area_type_code'] == 'F']
 
+
 # ##################################################################################################
 # AREA METADATA PREPARATION & MERGING
 
@@ -54,8 +57,9 @@ area[['county', 'state']] = area['area_text'].str.split(', ', expand=True)
 
 laus = pd.merge(laus, area, on=('area_code'))
 
+
 # ##################################################################################################
-# DATA CLEANING 1 : BASIC CLEANUP
+# DATA RESTRICTION
 
 # Dropping unnecessary columns
 laus = laus.drop(columns = [
@@ -68,12 +72,14 @@ laus = laus.drop(columns = [
 laus = laus[laus['period'] != 'M13']
 
 # Dropping unnecessary years
-laus = laus[laus['year'] >= 2005]
+laus = laus[laus['year'] >= 2000]
+laus = laus[laus['year'] <= 2023]
 
 # Dropping Unnecessary Geographies
 excluded_geo_units = ['PR', 'CT', 'AK']
 
 laus = laus[~laus['state'].isin(excluded_geo_units)]
+
 
 # ##################################################################################################
 # DATA CLEANING 2 : GEOGRAPHIC STANDARDIZATION
@@ -125,18 +131,28 @@ laus ['county'] = laus['county'].str.replace(
     regex = False
 )
 
-# Converting all county names to lowercase to match with FIPS matching names
-laus['county'] = laus['county'].str.lower()
 
 # ##################################################################################################
-# MERGING IN FIPS
+# MERGING IN GEOGRAPHIC STANDARDIZATION FILE
+
+laus['laus_fips'] = laus['area_code'].str[2:7]
 
 fips = pd.read_csv('data_intermediate/county_geo_id.csv',
                    dtype={
                        'state_fips': str,
                        'county_fips': str,
                        'full_fips': str})
-laus = pd.merge(laus, fips, left_on=['state', 'county'], right_on=['STATE', 'county_name_match'], how='left', indicator=True)
+
+laus = pd.merge(laus, fips, left_on=['laus_fips'], right_on=['full_fips'], how='outer', indicator=True)
+
+
+# Confirming geographic standardization & reporting counties not included in LAUS
+print('Counties Not Found in LAUS:')
+print(laus[laus['_merge'] == 'right_only'])
+laus = laus[~(laus['_merge'] == 'right_only')]
+assert len(laus[laus['_merge'] != 'both']) == 0
+
+
 
 # ##################################################################################################
 # AGGREGATING TO YEAR LEVEL
@@ -167,16 +183,14 @@ laus_agg['katrina_incomplete'] = (
     (laus_agg['months_observed_unemployment'] < 12)
 )
 
+
 # ##################################################################################################
 # VALIDATING & SAVING DATASET
 
 assert laus_agg.groupby(['full_fips', 'year']).size().eq(1).all()
 assert laus_agg['full_fips'].str.len().eq(5).all()
-print(
-    laus_agg.loc[laus_agg['months_observed_unemployment'] < 12]
-        .groupby(['year', 'months_observed_unemployment'])
-        .size()
-)
+
+laus_agg = laus_agg.drop(columns={'state', 'county'})
 
 
-laus_agg.to_csv('data_clean/unemployment_WIP.csv', index=False)
+laus_agg.to_csv('data_clean/unemployment.csv', index=False)

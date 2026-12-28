@@ -21,7 +21,7 @@ panel = panel.set_index(['full_fips', 'year'])
 # FIXED EFFECTS PANEL REGRESSION
 
 model = PanelOLS.from_formula(
-    'gini ~ county_forms_est + EntityEffects + TimeEffects',
+    'poverty_rate ~ firms + EntityEffects + TimeEffects',
     data=panel
 )
 

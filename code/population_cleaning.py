@@ -84,17 +84,46 @@ pop_full = pd.concat([pop1, pop2, pop3],
                      ignore_index=True)
 
 
-table = pd.crosstab(pop_full['STATE'], pop_full['year'])
-# print(table.to_string)
+# COMBINING BEDFORD CITY & BEDFORD COUNTY POPULATIONS
 
-# Standardizing Bedford City/County
 county = pop_full.loc[(pop_full['full_fips']== '51019')]
 city = pop_full.loc[(pop_full['full_fips']== '51515')]
+
 bedford = pd.merge(
     county,
     city.drop(columns=['COUNTY', 'full_fips', 'CTYNAME']),
     on=['year', 'STATE', 'STNAME'],
     how='outer')
 
-print(bedford)
+bedford['POPESTIMATE'] = bedford['POPESTIMATE_x'] + bedford['POPESTIMATE_y'].fillna(0)
 
+pop_full = pd.merge(
+    pop_full,
+    bedford.drop(columns=['CTYNAME', 'STNAME', 'STATE', 'COUNTY', 'POPESTIMATE_x', 'POPESTIMATE_y']),
+    on=['year', 'full_fips'],
+    how='outer',
+    suffixes=('', '_new')
+)
+
+pop_full.loc[(pop_full['full_fips']=='51019'), 'POPESTIMATE'] = pop_full['POPESTIMATE_new']
+pop_full = pop_full.drop(columns=['POPESTIMATE_new'])
+pop_full = pop_full[pop_full['full_fips'] != '51515']
+
+
+# RENAMING SHANNON COUNTY, SD TO OGLALA LAKOTA COUNTY
+pop_full.loc[pop_full['full_fips'] == '46113', 'full_fips'] = '46102'
+
+
+###########################################################################################
+#                        FINAL CLEAN UP & SAVING
+###########################################################################################
+
+# Year and geography restrictions (Dropping Connecticut & Alaska at current stage)
+pop_full = pop_full[pop_full['year'] <= 2023]
+excluded_states = ['02', '09'] 
+pop_full = pop_full[~pop_full['STATE'].isin(excluded_states)]
+
+pop_full = pop_full.drop(columns=['STATE', 'COUNTY', 'CTYNAME', 'STNAME'])
+
+
+pop_full.to_csv('data_clean/population.csv', index=False)

@@ -106,9 +106,9 @@ assert gini[gini.duplicated(keep=False, subset=['year', 'full_fips'])].empty
 
 ################# FINAL CLEANUP  #####################
 # Dropping unnecessary variables
-gini = gini.drop(columns=['Geography', 'Geographic Area Name',
-                           'geo_idx', '_merge', 'state_fips', 
-                           'county_fips', 'county_name_match'])
+gini = gini.drop(columns=['Geography', 'Geographic Area Name', 
+                          '_merge', 'state_fips', 'STATE_NAME',
+                          'COUNTY_NAME', 'STATE', 'county_fips', 'county_name_match'])
 
 # Renaming variables
 gini = gini.rename(columns={'Estimate!!Gini Index':'gini', 
@@ -116,8 +116,4 @@ gini = gini.rename(columns={'Estimate!!Gini Index':'gini',
 
 
 ################# SAVING DATA #####################
-gini.to_csv('data_intermediate/gini_panel.csv', index=False)
-
-gini = gini[gini['year']<=2021]
-print(gini.info())
-print(gini[gini['gini'].isna()])
+gini.to_csv('data_clean/gini_panel.csv', index=False)
