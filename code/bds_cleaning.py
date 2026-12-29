@@ -47,6 +47,16 @@ for var in variables:
 
 
 ######################################################
+# DATA SUPPRESSION HANDLING - SIMPLE IMPUTATION
+
+
+
+######################################################
+# DATA SUPPRESSION HANDLING - CATEGORIES
+
+
+
+######################################################
 # FINAL CLEANUP
 
 # Dropping unnecessary variables

@@ -1,6 +1,5 @@
 """
-The purpose of this file is to merge together the cleaned datasets into 
-the final panel dataset for analysis. This file will be updated as new datasets are cleaned
+This file merges the cleaned datasets into the final panel dataset for analysis. This file will be updated as new datasets are cleaned
 and ready to be incorporated.
 """
 
@@ -90,7 +89,14 @@ panel = panel.drop(columns={'indicator'})
 assert not panel.duplicated(
     subset=['full_fips', 'year']).any()
 
-# # #################################################################
-# # FINAL CLEANUP & SAVING DATASET
+
+# #################################################################
+# CALCULATING FIRMS & ESTABS PER CAPITA
+
+panel['firms_pc'] = (panel['firms'] / panel['POPESTIMATE']) * 1000
+
+
+# #################################################################
+# FINAL CLEANUP & SAVING DATASET
 
 panel.to_csv('data_clean/panel.csv', index=False)

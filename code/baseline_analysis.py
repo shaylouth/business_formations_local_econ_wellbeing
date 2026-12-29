@@ -13,15 +13,18 @@ from linearmodels import PanelOLS
 import statsmodels.api as sm
 
 
-panel = pd.read_csv('data_clean/panel.csv')
+panel = pd.read_csv('data_clean/panel.csv',
+                    dtype={'full_fips': str})
+
 panel = panel.set_index(['full_fips', 'year'])
 
 
 # ##########################################
-# FIXED EFFECTS PANEL REGRESSION
+# BASELINE FIXED EFFECTS PANEL REGRESSIONS
 
+print('///////// Poverty Baseline Model ////////////////')
 model = PanelOLS.from_formula(
-    'poverty_rate ~ firms + EntityEffects + TimeEffects',
+    'poverty_rate ~ firms_pc + EntityEffects + TimeEffects',
     data=panel
 )
 
@@ -31,6 +34,36 @@ results = model.fit(
 )
 
 print(results.summary)
+print('')
+print('')
+print('')
+print('///////// Unemployment Baseline Model ////////////////')
+model = PanelOLS.from_formula(
+    'unemployment_rate ~ firms_pc + EntityEffects + TimeEffects',
+    data=panel
+)
 
+results = model.fit(
+    cov_type='clustered',
+    cluster_entity=True
+)
 
+print(results.summary)
+print('')
+print('')
+print('')
+print('///////// Gini Baseline Model ////////////////')
+model = PanelOLS.from_formula(
+    'gini ~ firms_pc + EntityEffects + TimeEffects',
+    data=panel
+)
 
+results = model.fit(
+    cov_type='clustered',
+    cluster_entity=True
+)
+
+print(results.summary)
+print('')
+print('')
+print('')
