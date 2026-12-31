@@ -61,11 +61,11 @@ To reproduce:
 
 
 ### *Census Population Estimates*
-In order to scale the main explanatory variable to population size, I use Census intercensal population estimates from 2000-2019 and postcensal estimates for 2000-2024. To reproduce the project, place all three files in a folder called 'population' within /data_raw. The links below are direct links to the CSV download from census.gov.
+In order to scale the main explanatory variable to population size, I use Census intercensal population estimates from 2000-2019 and postcensal estimates for 2020-2024. To reproduce the project, place all three files in a folder called 'population' within /data_raw. The links below are direct links to the CSV download from census.gov.
 
 * [Download CSV for Years 2000-2009](https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/county/co-est00int-agesex-5yr.csv)
 * [Download CSV for Years 2010-2019](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-all.csv)
-* [Download CSV for Years 2000-2024](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-agesex-all.csv)
+* [Download CSV for Years 2020-2024](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-agesex-all.csv)
 
 ### *Small Area Income and Poverty Estimates (SAIPE) Program*
 This project uses the Census SAIPE Program's estimates of poverty rate. Pending a direct download link, the raw data file necessary to reproduce the project may be obtained by following the steps below:
