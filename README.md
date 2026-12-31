@@ -34,7 +34,7 @@ business_formations_local_econ_wellbeing/
 ## Data Sources
 
 ### *Business Dynamics Statistics (BDS)*
-The primary explanatory variables in this project, county-level new employer firm and establishment counts,
+The primary explanatory variables in this project, county-level counts of new employer firms and establishments,
 come from the Business Dynamics Statistic's “County by Firm Age Coarse” dataset.
 
 * ([BDS Datasets Site](https://www.census.gov/programs-surveys/bds/data.Datasets.html#list-tab-1518962401))
@@ -42,7 +42,7 @@ come from the Business Dynamics Statistic's “County by Firm Age Coarse” data
 
 
 ### *American Community Survey (ACS)*
-Most of the economic well-being data used in this project comes from the U.S. Census Bureau's American Community Survey data.
+The project currently uses ACS five year estimates of gini index to measure county-level economic inequality.
 
 * Gini Index: ([Download All Five Year Estimates](https://data.census.gov/table/ACSDT1Y2024.B19083?q=B19083:+GINI+INDEX+OF+INCOME+INEQUALITY&g=010XX00US$0500000))
     * Download all five year estimates
@@ -58,6 +58,23 @@ To reproduce:
     * *la.data.64.County*
     * *la.area*
     * *la.series*
+
+
+### *Census Population Estimates*
+In order to scale the main explanatory variable to population size, I use Census intercensal population estimates from 2000-2019 and postcensal estimates for 2000-2024. To reproduce the project, place all three files in a folder called 'population' within /data_raw. The links below are direct links to the CSV download from census.gov.
+
+* [Download CSV for Years 2000-2009](https://www2.census.gov/programs-surveys/popest/datasets/2000-2010/intercensal/county/co-est00int-agesex-5yr.csv)
+* [Download CSV for Years 2010-2019](https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/county/asrh/cc-est2020int-agesex-all.csv)
+* [Download CSV for Years 2000-2024](https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/cc-est2025-agesex-all.csv)
+
+### *Small Area Income and Poverty Estimates (SAIPE) Program*
+This project uses the Census SAIPE Program's estimates of poverty rate. Pending a direct download link, the raw data file necessary to reproduce the project may be obtained by following the steps below:
+
+* First complete reproducibility steps 1-3 below
+* Run downloads_WIP.py from /code
+* Enter Census API Key when prompted in the terminal
+    * A Census API Key can be obtained easily at the following site: [Obtain Census API Key](https://api.census.gov/data/key_signup.html)
+* Verify that *poverty.csv* was successfully downloaded in /data_raw 
 
 
 ## Reproducibility
