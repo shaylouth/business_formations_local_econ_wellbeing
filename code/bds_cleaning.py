@@ -41,19 +41,13 @@ bds = bds[['year', 'full_fips', 'st', 'cty', 'firms', 'estabs']]
 
 variables = bds.columns.drop(['year', 'full_fips', 'st', 'cty'])
 for var in variables:
+
+    # Checking there are no missing observations
     assert not bds[var].isna().any()
+
+    # Converting suppressed ('D') observations to missing
     bds.loc[bds[var] == 'D', var] = pd.NA
     bds[var] = pd.to_numeric(bds[var])
-
-
-######################################################
-# DATA SUPPRESSION HANDLING - SIMPLE IMPUTATION
-
-
-
-######################################################
-# DATA SUPPRESSION HANDLING - CATEGORIES
-
 
 
 ######################################################

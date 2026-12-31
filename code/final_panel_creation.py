@@ -91,12 +91,6 @@ assert not panel.duplicated(
 
 
 # #################################################################
-# CALCULATING FIRMS & ESTABS PER CAPITA
-
-panel['firms_pc'] = (panel['firms'] / panel['POPESTIMATE']) * 1000
-
-
-# #################################################################
 # FINAL CLEANUP & SAVING DATASET
 
 panel.to_csv('data_clean/panel.csv', index=False)
